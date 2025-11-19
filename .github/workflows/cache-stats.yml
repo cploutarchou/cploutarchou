@@ -2,8 +2,9 @@ name: Cache contribution SVGs
 
 on:
   schedule:
-    # runs every day at 06:00 UTC
+    # runs every day at 06:00 UTC and again at 18:00 UTC (twice daily)
     - cron: '0 6 * * *'
+    - cron: '0 18 * * *'
   workflow_dispatch:
 
 jobs:
@@ -27,6 +28,23 @@ jobs:
           set -e
           mkdir -p assets
           curl -fsSL "https://activity-graph.herokuapp.com/graph?username=cploutarchou&theme=react-dark" -o assets/activity-graph.svg || true
+
+      - name: Fetch GitHub Readme Stats (left-hand)
+        run: |
+          set -e
+          mkdir -p assets
+          curl -fsSL "https://github-readme-stats.vercel.app/api?username=cploutarchou&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00FF00&icon_color=00FF00&text_color=C9D1D9" -o assets/github-readme-stats.svg || true
+
+      - name: Minify cached SVGs with pinned SVGO
+        run: |
+          set -e
+          # Use npx to run a pinned svgo version without global install
+          for f in assets/*.svg; do
+            if [ -f "$f" ]; then
+              # pin to svgo@2.8.0 for consistent behavior; use svgo config file
+              npx svgo@2.8.0 --multipass -i "$f" -o "$f" --config=svgo-config.json || true
+            fi
+          done
 
       - name: Commit and push updated SVGs
         run: |
