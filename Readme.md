@@ -2,7 +2,7 @@
 
 **Head of Backend Development at Investotech · Fintech and trading systems · Cyprus**
 
-I lead backend engineering and stay hands-on with Go, Python and AWS. My work covers architecture, delivery and production reliability for broker operations, payments, CRM, reporting and data services.
+At Investotech, we provide software and technical services to brokers. I lead the backend team and still write code in Go and Python. We connect trading platforms to payment systems, customer records, and reporting tools. I also run our data lake on AWS.
 
 I have more than 15 years of software development experience. I help teams understand the full system, make clear technical decisions and build software they can maintain.
 
