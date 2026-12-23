@@ -6,6 +6,12 @@ At Investotech, we provide software and technical services to brokers. I lead th
 
 I have more than 15 years of software development experience. I help teams understand the full system, make clear technical decisions and build software they can maintain.
 
+### How I use AI
+
+I build small skills for the tasks I repeat in code reviews. I use MCP to connect agents to tools, then I check their advice with a test I can run myself.
+
+[Try my seven developer skills](https://github.com/cploutarchou/developer-ai-skills). Start with one $40 order and two shipping updates. Can you spot why the report shows $80?
+
 ### What I focus on
 
 - **Backend architecture:** APIs, service boundaries, database design and integrations, including MT4/MT5.
